@@ -63,10 +63,20 @@ def head(title, desc, path, depth, og_img="assets/img/hero-compound-1600.jpg", l
 
 
 def strip(lang="ar"):
-    txt = ("Portfolio demo · A fictional company · Names, projects, prices and figures are examples"
-           if lang == "en" else
-           "عرض بورتفوليو لشركة افتراضية · الأسماء والمشاريع والأسعار والأرقام أمثلة للتوضيح · لا يوجد بيع أو استثمار فعلي")
-    return f'<div class="strip" lang="{lang}">{txt}</div>\n'
+    """Above-the-fold demo notice. Every page carries it; it is not dismissible."""
+    if lang == "en":
+        tag = "Demo"
+        txt = ('<strong>A fictional company.</strong> The projects, figures, terms and the intro call are '
+               'examples only. No investment is offered or solicited.')
+        aria = "Notice: this is a portfolio demo"
+    else:
+        tag = "عرض تجريبي"
+        txt = ('<strong>شركة افتراضية.</strong> المشاريع والأرقام والشروط والمكالمة التعريفية أمثلة للتوضيح، '
+               'ولا يوجد عرض أو بيع أو دعوة للاستثمار.')
+        aria = "تنبيه: هذا عرض تجريبي"
+    return (f'<div class="demo-note" role="note" aria-label="{aria}" lang="{lang}">'
+            f'<div class="wrap dn"><span class="dn-tag">{tag}</span>'
+            f'<p class="dn-txt">{txt}</p></div></div>\n')
 
 
 def topbar(path, depth, lang="ar"):
@@ -242,4 +252,6 @@ def verify(root=None):
         if "wa.me" in s: bad.append((f, "wa.me"))
         if re.search(r'<form[^>]*action=', s): bad.append((f, "form action"))
         if re.search(r'<form[^>]*method="post"', s): bad.append((f, "form post"))
+        if 'class="demo-note"' not in s: bad.append((f, "missing demo notice"))
+        if not ("شركة افتراضية" in s or "A fictional company" in s): bad.append((f, "notice wording"))
     return bad
