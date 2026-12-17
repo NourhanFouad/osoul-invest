@@ -444,3 +444,6 @@ figure.side figcaption{font-size:.74rem;color:var(--muted);margin-top:9px}
   .spec-table.stack td::before{content:attr(data-label);color:var(--muted);font-size:.78rem;font-family:var(--f-b);font-weight:400}
   .tablewrap:has(.stack){border:0;overflow:visible;background:transparent}
 }
+
+/* keep the fixed action bar from covering the end of the page */
+@media (max-width:619px){body{padding-bottom:62px}}
