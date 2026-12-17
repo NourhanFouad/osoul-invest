@@ -62,21 +62,6 @@ def head(title, desc, path, depth, og_img="assets/img/hero-compound-1600.jpg", l
 """
 
 
-def strip(lang="ar"):
-    """Above-the-fold demo notice. Every page carries it; it is not dismissible."""
-    if lang == "en":
-        tag = "Demo"
-        txt = ('<strong>A fictional company.</strong> The projects, figures, terms and the intro call are '
-               'examples only. No investment is offered or solicited.')
-        aria = "Notice: this is a portfolio demo"
-    else:
-        tag = "عرض تجريبي"
-        txt = ('<strong>شركة افتراضية.</strong> المشاريع والأرقام والشروط والمكالمة التعريفية أمثلة للتوضيح، '
-               'ولا يوجد عرض أو بيع أو دعوة للاستثمار.')
-        aria = "تنبيه: هذا عرض تجريبي"
-    return (f'<div class="demo-note" role="note" aria-label="{aria}" lang="{lang}">'
-            f'<div class="wrap dn"><span class="dn-tag">{tag}</span>'
-            f'<p class="dn-txt">{txt}</p></div></div>\n')
 
 
 def topbar(path, depth, lang="ar"):
@@ -84,12 +69,10 @@ def topbar(path, depth, lang="ar"):
     other = f'<a href="{r}en/" hreflang="en" lang="en">English</a>' if lang == "ar" else f'<a href="{r}" hreflang="ar">العربية</a>'
     on = "عربي" if lang == "ar" else "English"
     consult = "Intro call · 20 minutes" if lang == "en" else "مكالمة تعريفية · ٢٠ دقيقة"
-    place = "Demo company" if lang == "en" else "شركة افتراضية"
     return f"""<div class="topbar">
   <div class="wrap">
     <span class="tb-note">{consult}</span>
     <span class="tb-right">
-      <span class="tb-place">{place}</span>
       <span class="lang"><span class="on">{on}</span>{other}</span>
     </span>
   </div>
@@ -168,7 +151,7 @@ def footer(path, depth, lang="ar"):
     </div>
     <div><h4>{f_legal}</h4>{legal_links}</div>
   </div>
-  <div class="wrap fend"><span>{rights}</span><span>{'Built as a portfolio sample' if lang=='en' else 'صُمم كنموذج بورتفوليو'}</span></div>
+  <div class="wrap fend"><span>{rights}</span></div>
 </footer>
 {bar}
 <script src="{r}assets/js/main.js" defer></script>
@@ -178,7 +161,7 @@ def footer(path, depth, lang="ar"):
 
 
 def page(path, title, desc, depth, body, trail=None, og_img="assets/img/hero-compound-1600.jpg", lang="ar", base=False):
-    out = head(title, desc, path, depth, og_img, lang) + strip(lang) + topbar(path, depth, lang) + header(path, depth, lang)
+    out = head(title, desc, path, depth, og_img, lang) + topbar(path, depth, lang) + header(path, depth, lang)
     if base:
         out = out.replace("<head>", '<head><base href="%s/">' % BASE, 1)
     if trail:
@@ -230,13 +213,9 @@ def img(name, alt, sizes, depth, w=None, h=None, cls="", lazy=True, w2=None):
             f'width="{w}" height="{hh}" alt="{alt}"{extra}{c}>')
 
 
-def kicker(num, text):
-    """Eyebrow label. The number is intentionally dropped: the client asked for
-    no numbered gold labels anywhere on this site."""
-    return f'<p class="kicker">{text}</p>'
 
 
-def stat_strip(items, note="أرقام توضيحية للعرض"):
+def stat_strip(items, note="أرقام توضيحية للعرض فقط — مش أرقام فعلية ومش وعد بعائد"):
     cells = "".join(f'<div class="stat"><b data-count="{v}">{v}</b><span>{l}</span></div>' for v, l in items)
     return f'<div class="stats"><div class="wrap sgrid">{cells}</div><p class="snote">{note}</p></div>'
 
@@ -252,6 +231,7 @@ def verify(root=None):
         if "wa.me" in s: bad.append((f, "wa.me"))
         if re.search(r'<form[^>]*action=', s): bad.append((f, "form action"))
         if re.search(r'<form[^>]*method="post"', s): bad.append((f, "form post"))
-        if 'class="demo-note"' not in s: bad.append((f, "missing demo notice"))
-        if not ("شركة افتراضية" in s or "A fictional company" in s): bad.append((f, "notice wording"))
+        if 'class="demo-note"' in s: bad.append((f, "demo band left"))
+        if 'class="kicker"' in s: bad.append((f, "eyebrow label left"))
+        if "صُمم كنموذج بورتفوليو" in s or "Built as a portfolio sample" in s: bad.append((f, "portfolio credit"))
     return bad

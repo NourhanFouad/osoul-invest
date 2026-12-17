@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """About, team, process, FAQ, contact, English summary and 404."""
-from config import page, img, kicker, stat_strip, SITE_SHORT, ADDR, PHONE_TXT, BASE
+from config import page, img, stat_strip, SITE_SHORT, ADDR, PHONE_TXT, BASE
 from data_invest import STATS, PROCESS, DOCS, TEAM, PARTNERS, FAQ, PRINCIPLES
 
 
@@ -9,7 +9,7 @@ def about():
     body = f"""
 <section class="pagehead">
   <div class="wrap">
-    {kicker("04", "عن الشركة")}
+    
     <h1>شركة استثمار عقاري، لا شركة تسويق عقاري</h1>
     <p class="lead">تأسست أصول في 2009 في القاهرة. نعمل في ثلاث نقاط فقط: اختيار المشروع، إدارة التنفيذ، وإدارة خروج المستثمر في الموعد. لا نبيع وحدات لسكان، ولا نعمل بوسطاء عمولات.</p>
   </div>
@@ -35,7 +35,7 @@ def about():
 
 <section class="band">
   <div class="wrap">
-    <div class="shead">{kicker("05", "طريقة العمل")}<h2>أربعة معايير تحكم كل قرار</h2>
+    <div class="shead"><h2>أربعة معايير تحكم كل قرار</h2>
       <p>نفس المعايير تُطبَّق على مشروع بـ 40 مليون ومشروع بـ 400 مليون. الفرق في الحجم لا في المنهج.</p></div>
     <div class="principles light">{pr}</div>
   </div>
@@ -44,7 +44,7 @@ def about():
 <section class="band tint">
   <div class="wrap two">
     <div>
-      {kicker("06", "الحوكمة")}
+      
       <h2>من يراجع ومن يوافق</h2>
       <ul class="amen">
         <li><b>لجنة استثمار</b> من خمسة أعضاء توافق على كل مشروع قبل طرحه، وتوثق سبب القرار.</li>
@@ -55,7 +55,7 @@ def about():
       </ul>
     </div>
     <div>
-      {kicker("07", "الشركاء")}
+      
       <h2>من نعمل معهم</h2>
       <div class="partners">
         {''.join(f'<div class="pcard"><h3>{a}</h3><p>{b}</p></div>' for a, b in PARTNERS)}
@@ -82,7 +82,7 @@ def team():
     body = f"""
 <section class="pagehead">
   <div class="wrap">
-    {kicker("06", "الفريق")}
+    
     <h1>أربعة أدوار، وأسماء توضيحية</h1>
     <p class="lead">هذه أسماء وأدوار تجريبية لتوضيح هيكل الفريق في شركة استثمار عقاري، وليست أشخاصًا حقيقيين. الصور غير مستخدمة لتفادي الإيحاء بأنهم فريق فعلي.</p>
   </div>
@@ -93,7 +93,7 @@ def team():
 <section class="band tint">
   <div class="wrap two">
     <div>
-      {kicker("07", "هيكل القرار")}
+      
       <h2>من يقرر ماذا</h2>
       <div class="prose">
         <p>مدير الاستثمار يرشح المشروع بعد تقييم الطلب والسعر والتكلفة. مدير المخاطر يراجع العقد والإفصاح قبل الطرح. لجنة الاستثمار تصوت على الطرح. مدير التنفيذ يتولى المقاول والجدول الزمني بعد الموافقة.</p>
@@ -126,7 +126,7 @@ def process():
     body = f"""
 <section class="pagehead">
   <div class="wrap">
-    {kicker("05", "كيف نعمل")}
+    
     <h1>من المكالمة الأولى إلى التقرير الختامي</h1>
     <p class="lead">خمس خطوات، ولكل خطوة مدة متوقعة ومخرجات مكتوبة. لا توقيع قبل أن يكون ملف المشروع كاملًا بين يديك.</p>
   </div>
@@ -137,7 +137,7 @@ def process():
 <section class="band tint">
   <div class="wrap two">
     <div>
-      {kicker("06", "المستندات")}
+      
       <h2>ما تحصل عليه قبل التوقيع</h2>
       <div class="docs">{docs}</div>
     </div>
@@ -150,7 +150,7 @@ def process():
 
 <section class="band">
   <div class="wrap narrow">
-    <div class="shead">{kicker("07", "حدود واضحة")}<h2>ما لا نفعله</h2></div>
+    <div class="shead"><h2>ما لا نفعله</h2></div>
     <div class="note-box">
       <ul>
         <li>لا نضمن عائدًا ثابتًا، ولا نستخدم كلمة «مضمون» في أي مستند.</li>
@@ -178,7 +178,7 @@ def faq():
     body = f"""
 <section class="pagehead">
   <div class="wrap">
-    {kicker("07", "الأسئلة الشائعة")}
+    
     <h1>الأسئلة التي تُسأل في أول مكالمة</h1>
     <p class="lead">أجبنا هنا عن الأسئلة المتكررة بصراحة، بما في ذلك السؤال الذي لا نحب الإجابة عنه: هل العائد مضمون؟</p>
   </div>
@@ -203,7 +203,7 @@ def contact():
     body = f"""
 <section class="pagehead">
   <div class="wrap">
-    {kicker("08", "تواصل")}
+    
     <h1>اطلب مكالمة تعريفية</h1>
     <p class="lead">املأ البيانات وسنجهّز لك رسالة واتساب جاهزة بنفس التفاصيل. المكالمة 20 دقيقة، وتنتهي بملخص مكتوب.</p>
   </div>
@@ -268,7 +268,6 @@ def en():
     body = f"""
 <section class="pagehead">
   <div class="wrap">
-    <p class="kicker"><span class="kn">Osoul</span><span>Real estate investment · New Cairo</span></p>
     <h1>Real estate investment with a stated structure and a stated exit.</h1>
     <p class="lead">Osoul is a Cairo-based real estate investment company. We select the land and the project, manage delivery, and exit investors on a date agreed at the start. Three models, three horizons, and a project file you read before you sign anything.</p>
   </div>
@@ -288,12 +287,12 @@ def en():
 </section>
 
 <section class="band"><div class="wrap">
-  <div class="shead"><p class="kicker"><span class="kn">01</span><span>Investment models</span></p><h2>How we invest</h2></div>
+  <div class="shead"><h2>How we invest</h2></div>
   <div class="models en">{models}</div>
 </div></section>
 
 <section class="band tint"><div class="wrap">
-  <div class="shead"><p class="kicker"><span class="kn">02</span><span>Current projects</span></p><h2>Three assets, three horizons</h2></div>
+  <div class="shead"><h2>Three assets, three horizons</h2></div>
   <div class="tablewrap"><table class="spec-table slim">
     <thead><tr><th scope="col">Project</th><th scope="col">Type</th><th scope="col">Delivery</th><th scope="col">From</th></tr></thead>
     <tbody>{projs}</tbody></table></div>
@@ -301,7 +300,7 @@ def en():
 </div></section>
 
 <section class="band"><div class="wrap narrow">
-  <div class="shead"><p class="kicker"><span class="kn">03</span><span>Process</span></p><h2>From the first call to the closing report</h2></div>
+  <div class="shead"><h2>From the first call to the closing report</h2></div>
   <ol class="steps en">
     <li><b>Intro call</b><em>20 minutes, no fee</em></li>
     <li><b>Fit session</b><em>Horizon, liquidity, risk profile</em></li>
@@ -326,7 +325,7 @@ def notfound():
     body = f"""
 <section class="pagehead nf">
   <div class="wrap">
-    {kicker("404", "الصفحة غير موجودة")}
+    
     <h1>هذه الصفحة غير موجودة</h1>
     <p class="lead">الرابط قد يكون قديمًا أو مكتوبًا بشكل مختلف. من هنا يمكنك المتابعة:</p>
     <div class="hact">

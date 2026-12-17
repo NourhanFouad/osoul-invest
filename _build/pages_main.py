@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Home, investment models, projects index and project pages."""
-from config import page, img, kicker, stat_strip, BASE
+from config import page, img, stat_strip, BASE
 from data_projects import PROJECTS, by_slug
 from data_invest import STATS, MODELS, COMPARE, RETURNS, PRINCIPLES, PROCESS
 
@@ -47,7 +47,7 @@ def home():
 <section class="hero">
   <div class="wrap hgrid">
     <div class="htext">
-      {kicker("أصول", "استثمار عقاري · القاهرة")}
+      
       <h1>نستثمر في عقار له طلب حقيقي، بهيكل واضح وموعد خروج.</h1>
       <p class="lead">أصول شركة استثمار عقاري تعمل في غرب القاهرة والعاصمة الإدارية. نختار الأرض والمشروع، نُدير التنفيذ، ونُخرج المستثمر في موعد معلن من البداية: صناديق تطوير، استثمار مباشر بالوحدات، ومحافظ إيجارية مُدارة.</p>
       <div class="hact">
@@ -71,18 +71,19 @@ def home():
 <section class="band">
   <div class="wrap">
     <div class="shead">
-      {kicker("01", "ما نفعله")}
+      
       <h2>ثلاثة نماذج، ولكل نموذج أفق ومخاطر مختلفة</h2>
       <p>لا نبيع نموذجًا واحدًا للجميع. الجلسة الأولى تحدد أي نموذج يناسب سيولتك وأفقك، وأيها لا يناسبك.</p>
     </div>
     {model_cards()}
+    <p class="disclaim">الحد الأدنى والمدة والعائد المستهدف في النماذج الثلاثة أمثلة توضيحية لشركة افتراضية، وليست عرضًا ولا وعدًا بعائد.</p>
   </div>
 </section>
 
 <section class="band tint">
   <div class="wrap">
     <div class="shead">
-      {kicker("02", "المشاريع الحالية")}
+      
       <h2>ثلاثة مشروعات في ثلاث فئات</h2>
       <p>كل مشروع في شركة مستقلة وحساب بنكي مستقل، بجدول زمني معلن ونسبة تنفيذ محدَّثة كل ربع سنة.</p>
     </div>
@@ -96,7 +97,7 @@ def home():
 <section class="band dark">
   <div class="wrap">
     <div class="shead">
-      {kicker("03", "معايير القرار")}
+      
       <h2>كيف نحكم على مشروع قبل أن ندخل فيه</h2>
       <p>أربعة معايير نطبّقها على كل مشروع، ونكتب نتيجة كل واحد منها في ملف المشروع.</p>
     </div>
@@ -107,7 +108,7 @@ def home():
 <section class="band">
   <div class="wrap">
     <div class="shead">
-      {kicker("04", "كيف نعمل")}
+      
       <h2>خمس خطوات من المكالمة الأولى إلى التقرير الختامي</h2>
     </div>
     <ol class="steps">{steps}</ol>
@@ -118,7 +119,7 @@ def home():
 <section class="band tint">
   <div class="wrap narrow">
     <div class="shead">
-      {kicker("05", "الأرقام")}
+      
       <h2>أرقام توضيحية لثلاثة استثمارات بمبالغ مختلفة</h2>
       <p>الجدول يوضح شكل الحساب فقط. الأرقام أمثلة وليست عرضًا ولا وعدًا بعائد.</p>
     </div>
@@ -171,19 +172,21 @@ def invest():
     body = f"""
 <section class="pagehead">
   <div class="wrap">
-    {kicker("02", "نماذج الاستثمار")}
+    
     <h1>ثلاثة نماذج استثمار، بأرقام معلنة قبل التعاقد</h1>
     <p class="lead">لكل نموذج حد أدنى وأفق زمني وطريقة توزيع مختلفة. هذه الصفحة تشرح الثلاثة كما هي، بما في ذلك ما لا يضمنه أي منها.</p>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap">{''.join(cards)}</div>
+  <div class="wrap">{''.join(cards)}
+    <p class="disclaim">كل الأرقام والحدود الدنيا والعوائد المستهدفة أعلاه أمثلة توضيحية لشركة افتراضية، وليست عرضًا ولا وعدًا بعائد.</p>
+  </div>
 </section>
 
 <section class="band tint">
   <div class="wrap">
-    <div class="shead">{kicker("03", "مقارنة")}<h2>النماذج الثلاثة جنبًا إلى جنب</h2></div>
+    <div class="shead"><h2>النماذج الثلاثة جنبًا إلى جنب</h2></div>
     <div class="tablewrap">
       <table class="spec-table stack">
         <thead><tr><th scope="col">المعيار</th><th scope="col">صندوق تطوير</th><th scope="col">استثمار مباشر</th><th scope="col">محفظة إيجارية</th></tr></thead>
@@ -195,7 +198,7 @@ def invest():
 
 <section class="band">
   <div class="wrap narrow">
-    <div class="shead">{kicker("04", "مثال حسابي")}<h2>كيف تُحسب النتيجة</h2>
+    <div class="shead"><h2>كيف تُحسب النتيجة</h2>
       <p>ثلاثة أمثلة بمبالغ مختلفة، بنفس طريقة الحساب التي نستخدمها في ملف المشروع.</p></div>
     <div class="tablewrap">
       <table class="spec-table stack">
@@ -238,7 +241,7 @@ def projects_index():
     body = f"""
 <section class="pagehead">
   <div class="wrap">
-    {kicker("03", "المشاريع")}
+    
     <h1>ثلاثة مشروعات، وثلاثة مستويات من الأفق الزمني</h1>
     <p class="lead">مشروع قرب التسليم، ومشروع تحت الإنشاء، ومشروع في بداية الأعمال. الفرق في الأفق هو الفرق في المخاطر والسعر.</p>
   </div>
@@ -282,7 +285,6 @@ def project(p):
 <section class="phero">
   {img(p['img'], p['alt'], '100vw', 2, 1200, 800, 'phero-img', lazy=False, w2=700)}
   <div class="wrap phero-in">
-    <p class="kicker light"><span class="kn">{p['kind']}</span><span>{p['location']}</span></p>
     <h1>{p['name']}</h1>
     <p class="lead">{p['lead']}</p>
   </div>
@@ -302,7 +304,7 @@ def project(p):
 <section class="band">
   <div class="wrap two">
     <div>
-      {kicker("01", "عن المشروع")}
+      
       <h2>{p['name']}</h2>
       <div class="prose">{paras}</div>
     </div>
@@ -315,7 +317,7 @@ def project(p):
 
 <section class="band tint">
   <div class="wrap">
-    <div class="shead">{kicker("02", "الوحدات")}<h2>الوحدات المتاحة في المرحلة الحالية</h2></div>
+    <div class="shead"><h2>الوحدات المتاحة في المرحلة الحالية</h2></div>
     <div class="tablewrap">
       <table class="spec-table stack">
         <thead><tr><th scope="col">نوع الوحدة</th><th scope="col">المساحة</th><th scope="col">الغرف</th><th scope="col">السعر يبدأ من</th><th scope="col">المتاح</th></tr></thead>
@@ -330,7 +332,7 @@ def project(p):
 <section class="band">
   <div class="wrap two">
     <div>
-      {kicker("03", "الموقع والخدمات")}
+      
       <h2>ما يوجد داخل المشروع</h2>
       <ul class="amen">{amen}</ul>
     </div>
@@ -343,7 +345,7 @@ def project(p):
 
 <section class="band dark">
   <div class="wrap">
-    <div class="shead">{kicker("04", "حالة الاستثمار")}<h2>لماذا هذا المشروع</h2></div>
+    <div class="shead"><h2>لماذا هذا المشروع</h2></div>
     <div class="principles">{why}</div>
     <div class="riskbox"><h3>المخاطر</h3><p>{p['risks']}</p></div>
   </div>
