@@ -122,14 +122,14 @@ def footer(path, depth, lang="ar"):
         blurb = "A fictional real estate investment company in New Cairo. Development funds, direct unit investment and managed rental portfolios."
         f_pages, f_contact, f_legal = "Pages", "Contact", "This site"
         phone_lbl, addr_lbl = "Intro call", "Office"
-        fine = "Portfolio demo. Names, projects, prices and figures are examples."
+        fine = "Names, projects, prices and figures are examples."
         rights = "© 2026 Osoul Real Estate Investment (demo)"
         legal = [("How we invest", "invest/"), ("FAQ", "faq/"), ("Privacy", "faq/"), ("English", "en/")]
     else:
         blurb = "شركة استثمار عقاري افتراضية في القاهرة الجديدة. صناديق تطوير، استثمار مباشر بالوحدات، ومحافظ إيجارية مُدارة."
         f_pages, f_contact, f_legal = "الصفحات", "التواصل", "الموقع"
         phone_lbl, addr_lbl = "مكالمة تعريفية", "المكتب"
-        fine = "عرض بورتفوليو. الأسماء والمشاريع والأسعار والأرقام أمثلة للتوضيح."
+        fine = "الأسماء والمشاريع والأسعار والأرقام أمثلة للتوضيح."
         rights = "© ٢٠٢٦ أصول للاستثمار العقاري (عرض تجريبي)"
         legal = [("كيف نستثمر", "invest/"), ("الأسئلة الشائعة", "faq/"), ("الخصوصية", "faq/"), ("English", "en/")]
     legal_links = "".join(f'<a href="{r}{t}">{l}</a>' for l, t in legal)
