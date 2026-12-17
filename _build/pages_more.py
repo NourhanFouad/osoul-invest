@@ -119,7 +119,7 @@ def team():
 
 def process():
     steps = "".join(
-        f"""<article class="step"><div class="sh"><span class="sn">{n}</span><h3>{t}</h3><span class="sd">{d}</span></div>
+        f"""<article class="step"><div class="sh"><h3>{t}</h3><span class="sd">{d}</span></div>
         <p>{desc}</p><ul>{''.join(f'<li>{x}</li>' for x in items)}</ul></article>"""
         for n, t, d, desc, items in PROCESS)
     docs = "".join(f'<div class="drow"><h3>{a}</h3><p>{b}</p></div>' for a, b in DOCS)
@@ -260,7 +260,7 @@ def en():
     models = ""
     for m in MODELS:
         rows = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in m["rows_en"])
-        models += (f'<div class="mcard"><span class="mnum">{m["num"]}</span><h3>{m["en"]}</h3>'
+        models += (f'<div class="mcard"><h3>{m["en"]}</h3>'
                    f'<p>{m["short_en"]}</p><dl class="mini">{rows}</dl></div>')
     projs = "".join(
         f'<tr><th scope="row">{p["name_en"]}</th><td>{p["kind_en"]}</td><td>{p["delivery_en"]}</td><td>{p["min_invest_en"]}</td></tr>'
@@ -303,11 +303,11 @@ def en():
 <section class="band"><div class="wrap narrow">
   <div class="shead"><p class="kicker"><span class="kn">03</span><span>Process</span></p><h2>From the first call to the closing report</h2></div>
   <ol class="steps en">
-    <li><span class="sn">01</span><b>Intro call</b><em>20 minutes, no fee</em></li>
-    <li><span class="sn">02</span><b>Fit session</b><em>Horizon, liquidity, risk profile</em></li>
-    <li><span class="sn">03</span><b>Documents</b><em>Feasibility, fees, draft contract</em></li>
-    <li><span class="sn">04</span><b>Contract and transfer</b><em>Project account only</em></li>
-    <li><span class="sn">05</span><b>Reporting</b><em>Quarterly, plus site visits</em></li>
+    <li><b>Intro call</b><em>20 minutes, no fee</em></li>
+    <li><b>Fit session</b><em>Horizon, liquidity, risk profile</em></li>
+    <li><b>Documents</b><em>Feasibility, fees, draft contract</em></li>
+    <li><b>Contract and transfer</b><em>Project account only</em></li>
+    <li><b>Reporting</b><em>Quarterly, plus site visits</em></li>
   </ol>
   <div class="note-box"><h3>What we do not promise</h3>
     <ul><li>No guaranteed return. Targets depend on exit price or occupancy, and can be negative.</li>

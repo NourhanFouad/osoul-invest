@@ -64,6 +64,8 @@
       else el.textContent = raw;
     }
     requestAnimationFrame(step);
+    /* safety net: the printed value always lands, even if frames are throttled */
+    setTimeout(function () { el.textContent = raw; }, dur + 400);
   }
   if (counters.length) {
     if (reduce || !('IntersectionObserver' in window)) {

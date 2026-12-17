@@ -221,7 +221,9 @@ def img(name, alt, sizes, depth, w=None, h=None, cls="", lazy=True, w2=None):
 
 
 def kicker(num, text):
-    return f'<p class="kicker"><span class="kn">{num}</span><span>{text}</span></p>'
+    """Eyebrow label. The number is intentionally dropped: the client asked for
+    no numbered gold labels anywhere on this site."""
+    return f'<p class="kicker">{text}</p>'
 
 
 def stat_strip(items, note="أرقام توضيحية للعرض"):

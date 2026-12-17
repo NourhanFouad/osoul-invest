@@ -10,7 +10,6 @@ def model_cards():
     for m in MODELS:
         rows = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in m["rows"][:3])
         out.append(f"""<a class="model" href="invest/#{m['slug']}">
-  <span class="mnum">{m['num']}</span>
   <h3>{m['name']}</h3>
   <p>{m['short']}</p>
   <dl class="mini">{rows}</dl>
@@ -40,7 +39,7 @@ def project_row(p, depth, flip=False):
 def home():
     hero_facts = [("4.2 مليار", "أصول تحت الإدارة"), ("12", "مشروعًا"), ("96%", "التزام بالتسليم")]
     hf = "".join(f'<div><b>{v}</b><span>{l}</span></div>' for v, l in hero_facts)
-    steps = "".join(f'<li><span class="sn">{n}</span><b>{t}</b><em>{d}</em></li>' for n, t, d, _, _ in PROCESS)
+    steps = "".join(f'<li><b>{t}</b><em>{d}</em></li>' for n, t, d, _, _ in PROCESS)
     pr = "".join(f'<div class="pr"><h3>{t}</h3><p>{d}</p></div>' for t, d in PRINCIPLES)
     rows = "".join(f'<tr><th scope="row">{a}</th><td data-label="المبلغ">{b}</td><td data-label="المدة">{c}</td>'
                    f'<td data-label="العائد المستهدف">{d}</td><td data-label="الناتج التقديري">{e}</td></tr>' for a, b, c, d, e in RETURNS)
@@ -158,7 +157,6 @@ def invest():
         paras = "".join(f"<p>{p}</p>" for p in m["body"])
         cards.append(f"""<article class="model-block" id="{m['slug']}">
   <div class="mb-head">
-    <span class="mnum">{m['num']}</span>
     <div><h3>{m['name']}</h3><span class="mkind" lang="en">{m['en']}</span></div>
   </div>
   <div class="mb-body">
