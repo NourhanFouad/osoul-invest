@@ -74,6 +74,7 @@ header.site.stuck{box-shadow:0 10px 30px -26px #0e1a26}
 .htext h1{margin-top:16px;max-width:22ch}
 .htext .lead{margin-top:18px}
 .hact{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hdemo{font-size:.76rem;color:#8b9aa6;margin:12px 0 0;line-height:1.7;max-width:52ch}
 .hnote{margin-top:16px;font-size:.82rem;color:var(--muted)}
 .hmedia{position:relative}
 .hmedia .himg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:saturate(.92) contrast(1.02)}
